@@ -1,0 +1,79 @@
+/* All entrance motion depends on html.motion, which is only set when the visitor has
+   not asked for reduced motion and JavaScript runs. Without it, everything is visible. */
+
+.fan > span { display: inline-block; }
+.motion .hero-name .fan > span { animation: fan 1100ms calc(var(--i) * 55ms) var(--ease) both; }
+.motion .hero-name .fan-second > span { animation-delay: calc(160ms + var(--i) * 55ms); }
+@keyframes fan { from { opacity: 0; transform: translateX(calc(var(--i) * .16em + .1em)) scaleX(.55); } }
+.motion .hero-foot > * { animation: up 900ms 520ms var(--ease) both; }
+.motion .hero-foot > :last-child { animation-delay: 640ms; }
+/* Hidden until the count can start, so the final value does not flash first. */
+.motion:not([data-ready]) .hero-figures dd { opacity: 0; }
+.motion .hero-caption { animation: appear 900ms 1400ms both; }
+.motion .site-header { animation: appear 700ms 100ms both; }
+.motion .menu[open] { animation: appear 220ms both; }
+.motion .menu[open] nav a { animation: up 560ms calc(60ms + var(--i) * 40ms) var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(28px); } }
+@keyframes appear { from { opacity: 0; } }
+
+.motion [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); }
+.motion [data-reveal].is-in { opacity: 1; transform: none; }
+.motion .role:not(.is-in), .motion .role.is-in { transform: none; }
+
+/* Titles rise out of a mask instead of fading. */
+.rise { display: inline-block; }
+.motion .section-head[data-reveal], .motion h3.display[data-reveal], .motion .contact h2[data-reveal] { opacity: 1; transform: none; }
+.motion .section-head h2, .motion h3.display[data-reveal] { overflow: clip; }
+/* Room inside the mask for the dots of a capital umlaut. */
+.motion .section-head h2 { margin-top: -.2em; padding-top: .2em; }
+.motion [data-reveal] .rise { transform: translateY(102%); transition: transform 1100ms var(--ease); }
+.motion [data-reveal].is-in .rise { transform: none; }
+
+/* These letters open from the left. Waiting to the right of the page, they would make it
+   wider than the window and let the browser scroll the whole site sideways. */
+.motion .contact .fan > span { opacity: 0; transform: translateX(calc(var(--i) * -.12em)) scaleX(.55); transition: opacity 700ms calc(var(--i) * 45ms), transform 1100ms calc(var(--i) * 45ms) var(--ease); }
+.motion .contact .is-in .fan > span { opacity: 1; transform: none; }
+
+.motion .rank-track i { left: 100%; transition: left 1500ms 250ms var(--ease); }
+.motion .is-in .rank-track i { left: calc(var(--at) * 100%); }
+
+.motion .flow.is-in ol::after { animation: signal 5s 600ms linear infinite; }
+@keyframes signal { 0% { left: 0; opacity: 0; } 4% { opacity: 1; } 76% { opacity: 1; } 80%, 100% { left: 80%; opacity: 0; } }
+
+/* Depth that follows the scroll position, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  /* Sections end square and become round as their lower edge scrolls into view. */
+  .motion .sheet:not(.sheet-last) { animation: round linear both; animation-timeline: view(); animation-range: exit 0% exit 42%; }
+  .motion .role::after { animation: grow linear both; animation-timeline: view(); animation-range: cover 40% cover 85%; }
+  @media (min-width: 700px) {
+    .motion .stage-area { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .motion .shot:last-child { animation: slip linear both; animation-timeline: view(); }
+  }
+  /* Touch screens have no hover: the screenshot rounds off while it scrolls in. */
+  @media (hover: none) { .motion .shot:first-child { animation: soften linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; } }
+  @media (min-width: 1024px) and (min-height: 641px) {
+    .motion .hero-name { animation: recede linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    .motion .signal-field { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+  }
+}
+@keyframes round { from { border-bottom-left-radius: 0; border-bottom-right-radius: 0; } }
+@keyframes soften { from { border-radius: 3px; } to { border-radius: 24px; } }
+@keyframes grow { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes drift { from { transform: translateY(90px); } }
+@keyframes slip { from { transform: translateY(56px); } to { transform: translateY(-56px); } }
+@keyframes recede { to { transform: translateY(-9%); } }
+@keyframes sink { to { transform: translateY(12%) scale(1.12); } }
+
+/* Theme change: the new palette opens as a circle from the chosen option. */
+.theme-wipe::view-transition-old(root) { animation: none; }
+.theme-wipe::view-transition-new(root) { animation: wipe 760ms var(--ease) both; }
+@keyframes wipe { from { clip-path: circle(0 at var(--wipe-x) var(--wipe-y)); } to { clip-path: circle(150vmax at var(--wipe-x) var(--wipe-y)); } }
+
+/* Language change: cross-fade between the two pages. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .ribbon-track { animation: none !important; }
+}

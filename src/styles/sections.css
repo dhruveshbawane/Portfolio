@@ -1,0 +1,107 @@
+/* About */
+.about-grid { display: grid; gap: 56px clamp(48px, 7vw, 128px); }
+.about .lead { margin-bottom: 32px; color: var(--copy); font: 500 clamp(1.9rem, 3.4vw, 3.35rem)/1.16 var(--font-title); }
+.about .lead strong { color: var(--accent); font-weight: 600; }
+.about-text > p:last-child { max-width: 58ch; font-size: 1.125rem; }
+.about-focus h3, .ranks h4, .coursework h4 { margin-bottom: 16px; font-size: 1.625rem; }
+.about-focus li { position: relative; display: grid; gap: 1px; padding: 13px 0; border-top: 1px solid var(--line); }
+.about-focus li strong { font-size: 1.0625rem; }
+.about-focus li span { color: var(--muted); font-size: .9375rem; }
+@media (min-width: 1000px) { .about-grid { grid-template-columns: 1.25fr 1fr; } }
+
+/* Experience */
+.role { position: relative; display: grid; gap: 28px 64px; padding: 44px 0 64px 36px; }
+.role::before, .role::after { position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: var(--line); content: ""; }
+.role::after { background: var(--accent); scale: 1 0; transform-origin: top; }
+.role:last-child { padding-bottom: 24px; }
+.role-side { align-self: start; }
+.role-side::before { position: absolute; z-index: 1; top: 55px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 7px var(--canvas); content: ""; }
+.role h3 { font-size: min(clamp(2.3rem, 4.2vw, 4rem), calc((100cqi - 36px) / 9.1)); }
+.role-side > p { margin-top: 10px; color: var(--muted); }
+.role-side > .role-context { max-width: 34ch; margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--ink); line-height: 1.45; }
+.role-side dl { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 28px; }
+.role-side dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.role-side dd { color: var(--accent); font-size: clamp(2.5rem, 3.6vw, 3.5rem); }
+.role-side dt { font-size: .9375rem; }
+/* Two figures stay side by side on phones; longer labels wrap instead. */
+@media (max-width: 599px) { .role-side dl { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 24px; } }
+.role-points li { padding: 15px 0; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+.role-points li:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 1000px) {
+  .role { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); padding-left: 56px; }
+  .role h3 { font-size: clamp(2.75rem, 3.9vw, 4rem); }
+  .role-side { position: sticky; top: calc(var(--header) + 40px); }
+  .role-side::before { left: -56px; top: 14px; }
+}
+
+/* Skills */
+.skills { padding-top: 24px; scroll-margin-top: 112px; }
+.skill-grid { display: grid; gap: 48px clamp(32px, 4vw, 72px); }
+.skill-grid article { position: relative; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.skill-grid article::before { position: absolute; top: -2px; left: 0; width: 100%; height: 3px; background: var(--accent); content: ""; scale: .12 1; transform-origin: left; transition: scale 600ms var(--ease); }
+.skill-grid h3 { margin-bottom: 18px; font-size: clamp(1.65rem, 2.2vw, 2.125rem); }
+.skill-grid li { padding: 9px 0; line-height: 1.5; }
+.skill-grid li + li { border-top: 1px solid var(--line); }
+/* Headings in one row share their height, so the lists below them start level. */
+@media (min-width: 680px) { .skill-grid { grid-template-columns: 1fr 1fr; row-gap: 0; } .skill-grid article { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; padding-bottom: 60px; } }
+@media (min-width: 1100px) { .skill-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* The seventh area closes the grid as one full-width row. */
+@media (min-width: 680px) {
+  .skill-grid article:last-child { grid-column: 1 / -1; padding-bottom: 0; }
+  .skill-grid article:last-child ul { display: grid; column-gap: clamp(32px, 4vw, 72px); }
+  .skill-grid article:last-child li { border-top: 1px solid var(--line); }
+}
+@media (min-width: 680px) and (max-width: 1099px) { .skill-grid article:last-child ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .skill-grid article:last-child ul { grid-template-columns: repeat(3, 1fr); } }
+
+/* Tools */
+.tool-table > div { position: relative; display: grid; gap: 4px 40px; padding: 18px 0; border-top: 1px solid var(--line-strong); }
+.tool-table > div::after { position: absolute; top: -2px; right: 0; left: 0; height: 3px; background: var(--accent); content: ""; scale: 0 1; transform-origin: right; transition: scale 520ms var(--ease); }
+.tool-table dt { align-self: center; color: var(--muted); transition: color var(--fast); }
+.tool-table ul { display: flex; flex-wrap: wrap; gap: 2px 0; }
+.tool-table li { color: var(--ink); font: 500 clamp(1.5rem, 2.6vw, 2.35rem)/1.25 var(--font-title); }
+.tool-table li:not(:last-child)::after { margin-inline: .45em; color: var(--accent); content: "/"; }
+@media (min-width: 820px) { .tool-table > div { grid-template-columns: minmax(230px, 1fr) 2.6fr; } }
+
+/* Education */
+.education-grid { display: grid; gap: 64px clamp(48px, 7vw, 120px); }
+.degree { color: var(--accent); font-size: 1.125rem; font-weight: 600; }
+.education-grid h3 { margin: 10px 0 34px; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; }
+.education-facts > div { display: grid; grid-template-columns: minmax(130px, 1fr) 1.6fr; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line-strong); }
+.education-facts dt { color: var(--muted); }
+.education-facts dd { color: var(--ink); font-weight: 600; }
+@media (max-width: 519px) { .education-facts > div { grid-template-columns: 1fr; gap: 0; } }
+.rank { padding: 18px 0 24px; border-top: 1px solid var(--line-strong); }
+.rank p { display: flex; align-items: end; gap: 20px; }
+.rank strong { min-width: 1.56em; color: var(--accent); font-size: clamp(3.6rem, 6vw, 5.5rem); }
+.rank p span { padding-bottom: .4em; line-height: 1.45; }
+.rank b { display: block; }
+.rank-track { position: relative; display: flex; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 3px solid var(--line-strong); color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.rank-track i { position: absolute; top: -10px; left: calc(var(--at) * 100%); width: 17px; height: 17px; margin-left: -8px; border: 3px solid var(--canvas); border-radius: 50%; background: var(--accent); }
+.rank-note { max-width: 56ch; color: var(--muted); font-size: .9375rem; }
+.coursework { margin-top: clamp(56px, 7vw, 96px); }
+.coursework dl > div { display: grid; gap: 4px 40px; padding: 15px 0; border-top: 1px solid var(--line); }
+.coursework dt { color: var(--ink); font-weight: 600; }
+.coursework ul { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+@media (min-width: 1000px) { .education-grid { grid-template-columns: 1.1fr 1fr; } }
+@media (min-width: 820px) { .coursework dl > div { grid-template-columns: minmax(200px, 1fr) 3.4fr; } }
+
+/* Certifications */
+.credentials { display: grid; gap: 0 clamp(40px, 6vw, 104px); }
+.credentials > li { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 26px; align-items: start; padding: 30px 0 22px; border-top: 1px solid var(--line-strong); }
+.credentials > li::before { position: absolute; top: -2px; right: 0; left: 0; height: 3px; background: var(--accent); content: ""; scale: 0 1; transform-origin: right; transition: scale 520ms var(--ease); }
+.credentials img { width: 92px; height: 92px; object-fit: contain; transition: scale 380ms var(--ease), rotate 380ms var(--ease); }
+.credentials h3 { margin-bottom: 12px; font-size: 1.625rem; line-height: 1.12; }
+.credentials dl div { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: .9375rem; }
+.credentials dt { color: var(--ink); font-weight: 600; }
+.credentials dt::after { content: ":"; }
+@media (min-width: 900px) { .credentials { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .credentials > li { grid-template-columns: 64px 1fr; gap: 18px; } .credentials img { width: 64px; height: 64px; } }
+
+@media (hover: hover) {
+  .skill-grid article:hover::before { scale: 1; }
+  .tool-table > div:hover::after, .credentials > li:hover::before { scale: 1; transform-origin: left; }
+  .tool-table > div:hover dt { color: var(--ink); }
+  .credentials > li:hover img { scale: 1.08; rotate: -3deg; }
+}

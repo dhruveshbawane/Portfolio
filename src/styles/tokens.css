@@ -1,0 +1,56 @@
+/* Every colour on the site comes from this file. A theme only sets the raw values
+   below; components only use the roles. To add a theme, add one block here and one
+   entry to THEMES in src/content/site.ts. */
+
+:root,
+:root[data-theme="cyber-blue"] {
+  --t-canvas: #080c14; --t-surface: #101a2b; --t-ink: #f4f7fd; --t-copy: #c7d1e1; --t-muted: #9aa9bf;
+  --t-accent: #5b98ff; --t-on-accent: #06101f;
+  --t-paper: #e9eef7; --t-paper-surface: #dbe3f0; --t-paper-ink: #0a1120; --t-paper-copy: #2f3b50; --t-paper-muted: #536078; --t-paper-accent: #1a55c8;
+}
+:root[data-theme="editorial-red"] {
+  --t-canvas: #0d090b; --t-surface: #1f1317; --t-ink: #fbf4f4; --t-copy: #d9c8cb; --t-muted: #b29aa0;
+  --t-accent: #ff4e63; --t-on-accent: #1c0408;
+  --t-paper: #f6ecea; --t-paper-surface: #ebdcda; --t-paper-ink: #1a0b0e; --t-paper-copy: #49343a; --t-paper-muted: #76595f; --t-paper-accent: #bb1c36;
+}
+:root[data-theme="violet-cinema"] {
+  --t-canvas: #0d0a13; --t-surface: #1c1528; --t-ink: #f8f3ff; --t-copy: #d3c8e0; --t-muted: #a799b7;
+  --t-accent: #ae82ff; --t-on-accent: #13072a;
+  --t-paper: #efeaf7; --t-paper-surface: #e1d9ef; --t-paper-ink: #150c22; --t-paper-copy: #413452; --t-paper-muted: #69597d; --t-paper-accent: #6a37cf;
+}
+:root[data-theme="noir"] {
+  --t-canvas: #000000; --t-surface: #121211; --t-ink: #f7f5f0; --t-copy: #d2cfc7; --t-muted: #a19d94;
+  --t-accent: #bdb5a4; --t-on-accent: #080806;
+  --t-paper: #ebe9e3; --t-paper-surface: #dddad1; --t-paper-ink: #11110f; --t-paper-copy: #3a3833; --t-paper-muted: #625f57; --t-paper-accent: #5b5446;
+}
+
+/* Roles for dark sections. */
+:root {
+  --canvas: var(--t-canvas); --surface: var(--t-surface); --ink: var(--t-ink); --copy: var(--t-copy);
+  --muted: var(--t-muted); --accent: var(--t-accent); --on-accent: var(--t-on-accent);
+  --line: color-mix(in srgb, var(--ink) 15%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+  --tint: color-mix(in srgb, var(--accent) 12%, transparent);
+
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-title: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4.6vw, 88px);
+  --page: 1560px;
+  --header: 72px;
+  --round: clamp(24px, 3vw, 48px);
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --fast: 220ms;
+  color-scheme: dark;
+}
+
+/* The same roles for light sections. Nothing else changes between the two. */
+.paper {
+  --canvas: var(--t-paper); --surface: var(--t-paper-surface); --ink: var(--t-paper-ink); --copy: var(--t-paper-copy);
+  --muted: var(--t-paper-muted); --accent: var(--t-paper-accent); --on-accent: var(--t-paper);
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 38%, transparent);
+  --tint: color-mix(in srgb, var(--accent) 9%, transparent);
+  color-scheme: light;
+}

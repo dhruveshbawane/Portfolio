@@ -1,0 +1,48 @@
+.contact { scroll-margin-top: 36px; padding-top: clamp(60px, 7vw, 120px); padding-bottom: clamp(56px, 6vw, 96px); }
+/* The letters are taller than their lines and reach over the text below. They stay in the
+   background and ignore the pointer, so the text and the copy button are always usable. */
+.contact h2 { position: relative; z-index: 0; pointer-events: none; }
+.contact-one, .contact-two { display: block; white-space: nowrap; }
+.contact-one { font-size: min(clamp(2.5rem, 8.5vw, 9rem), calc(60cqi / var(--fit))); line-height: 1.1; }
+/* SECURITY / SICHERHEIT always spans the full column, whatever the language. */
+.contact-two { color: var(--accent); font-size: calc(99.5cqi / var(--fit)); line-height: .98; }
+.contact-two .stop { color: var(--ink); }
+.contact-note { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 48px; margin: clamp(28px, 3.5vw, 56px) 0; }
+.contact-note p { max-width: 46ch; color: var(--ink); font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.45; }
+.copy { display: inline-flex; min-height: 48px; align-items: center; gap: 12px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--ink); font-weight: 500; transition: border-color var(--fast), background-color var(--fast); }
+.copy .icon { color: var(--accent); }
+
+.site-footer { position: relative; z-index: 1; width: min(100%, var(--page)); margin-inline: auto; padding: 0 var(--gutter) 32px; }
+.footer-grid { display: grid; gap: 22px 40px; padding: 36px 0 30px; border-top: 1px solid var(--line-strong); }
+.footer-identity { display: flex; align-items: center; gap: 14px; }
+.footer-identity .brand-mark { width: 64px; height: 64px; }
+@media (resolution: 1.5x) { .footer-identity .brand-mark { width: 57.3333px; height: 57.3333px; } }
+.footer-identity strong { font: 600 1.5rem/1.1 var(--font-title); white-space: nowrap; }
+.site-footer h2 { color: var(--muted); font-size: .875rem; font-weight: 500; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.site-footer .nav-link { transition: color var(--fast); }
+.footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+.to-top { display: inline-flex; min-height: 48px; align-items: center; gap: 14px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.to-top i { display: grid; width: 46px; height: 46px; overflow: hidden; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; transition: background-color var(--fast), color var(--fast), border-color var(--fast); }
+/* On phones the arrow stands next to the copyright line; its label stays for screen readers. */
+@media (max-width: 699px) {
+  .footer-end { flex-wrap: nowrap; }
+  .to-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* One row when everything fits; before that, the name sits above the two link groups. */
+@media (min-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr auto; }
+  .footer-identity { grid-column: 1 / -1; }
+}
+@media (min-width: 1240px) {
+  .footer-grid { grid-template-columns: 1fr auto auto; align-items: end; column-gap: clamp(32px, calc(5vw - 24px), 90px); }
+  .footer-identity { grid-column: auto; }
+}
+
+@media (hover: hover) {
+  .site-footer .nav-link:hover { color: var(--accent); }
+  .copy:hover { border-color: var(--accent); background: var(--tint); }
+  .to-top:hover i { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .to-top:hover .icon { animation: lift 460ms var(--ease); }
+}
+@keyframes lift { 45% { translate: 0 -36px; } 46% { translate: 0 36px; } }
