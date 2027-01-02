@@ -120,8 +120,6 @@ export const en: Content = {
       { name: "Identity & Access Management", tools: ["Microsoft Active Directory", "Group Policy"] },
       { name: "Cloud Platforms", tools: ["Microsoft Azure"] },
       { name: "Data Security & Governance", tools: ["Varonis"] },
-      { name: "Cyber Threat Intelligence", tools: ["Recorded Future"] },
-      { name: "Email Security", tools: ["Abnormal Security"] },
       { name: "IT Service Management", tools: ["ServiceNow"] },
       { name: "Virtualisation & Lab Infrastructure", tools: ["VMware Workstation"] },
     ],
