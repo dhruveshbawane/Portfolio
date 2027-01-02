@@ -34,12 +34,12 @@ export const THEME_KEY = "portfolio-theme";
 export const PROJECT_LINKS = {
   vantage: {
     dashboard: "https://dhruveshbawane.github.io/VANTAGE/dashboard/",
-    report: "https://dhruveshbawane.github.io/VANTAGE/VANTAGE-Project-Report.pdf",
+    report: "https://dhruveshbawane.github.io/VANTAGE/Project-Report/VANTAGE-Project-Report.pdf",
     source: "https://github.com/dhruveshbawane/VANTAGE",
   },
   overwatch: {
     dashboard: "https://dhruveshbawane.github.io/Overwatch/",
-    report: "https://dhruveshbawane.github.io/Overwatch/Overwatch-Project-Report.pdf",
+    report: "https://dhruveshbawane.github.io/Overwatch/Project-Report/Overwatch-Project-Report.pdf",
     source: "https://github.com/dhruveshbawane/Overwatch",
   },
 } as const;
